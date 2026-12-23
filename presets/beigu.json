@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "family": "1957 Beigu",
+    "style": "Display",
+    "zh": "1957 碑骨",
+    "use": "招牌 / 影视 / 游戏"
+  },
+  "src_kind": "sans",
+  "src_weight": 500,
+  "cjk": {
+    "face": 0.97,
+    "width": 0.86,
+    "cy": 470,
+    "dy": 8,
+    "k": 2.6,
+    "m": 4.0,
+    "grow": 8,
+    "join": "miter",
+    "cut": 2.5
+  },
+  "lat": {
+    "face": 1.0,
+    "width": 1.0,
+    "grow": 11,
+    "k": 1.9,
+    "m": 5.5
+  },
+  "xheight": 505,
+  "capheight": 700
+}

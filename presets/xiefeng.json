@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "family": "1957 Xiefeng",
+    "style": "Italic",
+    "zh": "1957 斜锋",
+    "use": "游戏 / 电竞 / 运动"
+  },
+  "src_kind": "sans",
+  "src_weight": 600,
+  "cjk": {
+    "face": 0.96,
+    "width": 0.9,
+    "cy": 470,
+    "dy": 6,
+    "slant": 8,
+    "k": 1.8,
+    "m": 2.4,
+    "grow": 6,
+    "join": "miter",
+    "cut": 3.0
+  },
+  "lat": {
+    "slant": 8,
+    "grow": 8,
+    "k": 1.5,
+    "m": 2.2,
+    "face": 1.0,
+    "width": 1.0
+  },
+  "xheight": 505,
+  "capheight": 700
+}

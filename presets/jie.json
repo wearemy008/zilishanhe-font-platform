@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "family": "1957 Jie",
+    "style": "Outline",
+    "zh": "1957 界",
+    "use": "影视标题 / 游戏海报"
+  },
+  "src_kind": "sans",
+  "src_weight": 600,
+  "cjk": {
+    "face": 0.99,
+    "width": 0.97,
+    "cy": 468,
+    "dy": 4,
+    "grow": 5,
+    "hollow": 18
+  },
+  "lat": {
+    "grow": 5,
+    "hollow": 13
+  },
+  "xheight": 505,
+  "capheight": 700
+}

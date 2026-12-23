@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>造字台 · 1957 字里山河字库</title>
+<style>
+:root{
+  --ink:#14151a; --ink2:#42444c; --ink3:#7b7d85;
+  --paper:#f4f1e9; --card:#fffdf8; --line:#ded9cc;
+  --red:#bf3b2b; --gold:#a8862a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;font-size:13px}
+
+/* ---------- 顶栏 ---------- */
+.top{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;
+  justify-content:space-between;padding:0 26px;background:rgba(244,241,233,.96);
+  position:sticky;top:0;z-index:30;backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:baseline;gap:12px;min-width:0}
+.brand b{font-family:"1957 Beigu","Microsoft YaHei",sans-serif;font-size:20px;letter-spacing:.14em;font-weight:400}
+.brand span{font-size:9.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.top nav{display:flex;gap:22px;font-size:11px;letter-spacing:.1em;color:var(--ink3)}
+.top nav a:hover{color:var(--red)}
+@media(max-width:780px){.top nav{display:none}.brand b{font-size:17px}}
+
+/* ---------- 布局 ---------- */
+.wrap{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 58px);min-height:620px}
+.panel{overflow-y:auto;border-right:1px solid var(--line);padding:22px 22px 40px;background:var(--paper)}
+.stage{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff}
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr;height:auto}
+  .panel{border-right:0;border-bottom:1px solid var(--line)}
+  .stage{min-height:60vh}
+}
+
+/* ---------- 控件 ---------- */
+.grp{margin-bottom:18px}
+.grp + .grp{padding-top:4px}
+.grp > label{display:block;font-size:10px;letter-spacing:.24em;color:var(--ink3);
+  text-transform:uppercase;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);padding:6px 9px;font-size:11.5px;
+  letter-spacing:.06em;cursor:pointer;transition:.15s;color:var(--ink2);white-space:nowrap}
+.chip:hover{border-color:#bbb4a4}
+.chip.on{background:var(--ink);color:#f6f2e9;border-color:var(--ink)}
+.chip small{display:block;font-size:8.5px;letter-spacing:.1em;opacity:.55;margin-top:2px}
+
+.row{display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;-webkit-appearance:none;height:2px;background:#d5cfbf;outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;
+  border-radius:50%;background:var(--red);cursor:pointer;border:2px solid #fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.22)}
+.val{font-family:Consolas,monospace;font-size:11px;color:var(--ink);width:52px;text-align:right;
+  border-bottom:1px dotted var(--line);padding-bottom:1px}
+
+.sw{display:flex;gap:7px;flex-wrap:wrap}
+.sw button{width:28px;height:28px;border:1px solid rgba(0,0,0,.16);cursor:pointer;
+  position:relative;transition:.15s}
+.sw button.on{outline:2px solid var(--red);outline-offset:2px}
+.sw button i{position:absolute;inset:0;font-style:normal;font-size:11px;color:#999;
+  display:grid;place-items:center}
+
+.tog{display:flex;border:1px solid var(--line);background:var(--card)}
+.tog button{flex:1;padding:7px 0;font-size:11.5px;letter-spacing:.1em;cursor:pointer;
+  background:none;border:0;color:var(--ink3)}
+.tog button.on{background:var(--ink);color:#f6f2e9}
+
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{border:1px solid var(--line);background:var(--card);padding:7px 6px;
+  font-size:11.5px;letter-spacing:.08em;cursor:pointer;color:var(--ink2)}
+.presets button:hover{border-color:var(--gold);color:var(--ink)}
+
+/* ---------- 预览 ---------- */
+.preview-wrap{flex:1;display:grid;place-items:center;padding:34px;overflow:auto;
+  background:#fff;transition:background .2s}
+#preview{outline:0;width:100%;max-width:980px;text-align:center;
+  white-space:pre-wrap;word-break:break-word;transition:color .2s;
+  min-height:1.4em;cursor:text}
+#preview:empty:before{content:"点这里，输入你的字…";color:#b9b4a6;font-size:15px;
+  font-family:"Microsoft YaHei",sans-serif;letter-spacing:.1em}
+
+/* 状态条 */
+.statusbar{border-top:1px solid var(--line);padding:9px 26px;display:flex;gap:22px;
+  align-items:center;flex-wrap:wrap;font-size:10.5px;letter-spacing:.08em;color:var(--ink3);
+  background:var(--paper)}
+.statusbar b{color:var(--ink);font-weight:600}
+.statusbar .warn{color:var(--red);font-weight:600}
+.dot{width:4px;height:4px;background:#c9c3b2;border-radius:50%}
+
+/* 操作 */
+.acts{display:flex;gap:10px;padding:14px 26px;border-top:1px solid var(--line);
+  background:var(--card);flex-wrap:wrap}
+.btn{padding:10px 18px;font-size:12px;letter-spacing:.1em;cursor:pointer;border:1px solid var(--ink);
+  background:var(--ink);color:#f7f3e9;transition:.15s}
+.btn:hover{background:#000}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.ghost:hover{background:rgba(20,21,26,.05)}
+.btn:disabled{opacity:.45;cursor:wait}
+.spacer{flex:1}
+
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);opacity:0;
+  background:rgba(20,21,26,.94);color:#f7f3e9;padding:10px 18px;font-size:11.5px;
+  letter-spacing:.1em;pointer-events:none;transition:.24s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.hint{font-size:10.5px;line-height:1.7;color:var(--ink3);margin-top:7px}
+.hint b{color:var(--red);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">
+    <b>1957 造字台</b>
+    <span>Type Tester</span>
+  </div>
+  <nav>
+    <a href="index.html">字库总览</a>
+    <a href="proof.html">试排样</a>
+    <a href="samples.html">场景样张</a>
+    <a href="handbook.html">美学研究</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ 控制面板 ============ -->
+  <aside class="panel">
+
+    <div class="grp">
+      <label>字体 / Face</label>
+      <div class="chips" id="fonts">
+        <button class="chip on" data-font="beigu">碑骨<small>招牌 影视</small></button>
+        <button class="chip" data-font="fangcun">方寸<small>包装 商业</small></button>
+        <button class="chip" data-font="yunjian">云笺<small>画册 长文</small></button>
+        <button class="chip" data-font="xiefeng">斜锋<small>游戏 运动</small></button>
+        <button class="chip" data-font="jie">界<small>副标 徽记</small></button>
+      </div>
+      <p class="hint">覆盖 GB2312 一级 3755 字；生僻字自动回退系统字。</p>
+    </div>
+
+    <div class="grp">
+      <label>场景预设 / Preset</label>
+      <div class="presets" id="presets">
+        <button data-preset="sign">招牌</button>
+        <button data-preset="pack">包装</button>
+        <button data-preset="film">影视</button>
+        <button data-preset="game">游戏</button>
+        <button data-preset="book">画册</button>
+        <button data-preset="biz">商业</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>字号 / Size</label>
+      <div class="row">
+        <input type="range" id="size" min="12" max="240" step="1" value="96">
+        <span class="val" id="sizeV">96 px</span>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>字距 / Tracking</label>
+      <div class="row">
+        <input type="range" id="track" min="-4" max="40" step="1" value="8">
+        <span class="val" id="trackV">.08 em</span>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>行距 / Leading</label>
+      <div class="row">
+        <input type="range" id="lead" min="100" max="240" step="5" value="130">
+        <span class="val" id="leadV">1.30×</span>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>走向 / Writing</label>
+      <div class="tog" id="orient">
+        <button class="on" data-orient="h">横排</button>
+        <button data-orient="v">竖排</button>
+      </div>
+      <p class="hint" id="orientHint"></p>
+    </div>
+
+    <div class="grp">
+      <label>底色 / Ground</label>
+      <div class="sw" id="bgs">
+        <button data-bg="#f7f4ec" class="on" style="background:#f7f4ec"></button>
+        <button data-bg="#14151a" style="background:#14151a"></button>
+        <button data-bg="#bf3b2b" style="background:#bf3b2b"></button>
+        <button data-bg="#e7ddc8" style="background:#e7ddc8"></button>
+        <button data-bg="#101216" style="background:#101216"></button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>字色 / Ink</label>
+      <div class="sw" id="fgs">
+        <button data-fg="#14151a" class="on" style="background:#14151a"></button>
+        <button data-fg="#f7f4ec" style="background:#f7f4ec"></button>
+        <button data-fg="#bf3b2b" style="background:#bf3b2b"></button>
+        <button data-fg="#c9a227" style="background:#c9a227"></button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>署名 / Sign-off</label>
+      <div class="tog">
+        <button class="on" id="signOn" data-sign="1">带署名条</button>
+        <button id="signOff" data-sign="0">纯净版</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ============ 舞台 ============ -->
+  <div class="stage">
+    <div class="preview-wrap" id="wrapBg">
+      <div id="preview" contenteditable="true" spellcheck="false">字里山河</div>
+    </div>
+
+    <div class="statusbar">
+      <span id="stFont">碑骨 Beigu · Display</span>
+      <span class="dot"></span>
+      <span><b id="stCount">4</b> 字　<b id="stMm">25.4</b> mm</span>
+      <span class="dot"></span>
+      <span id="stSafe">高于最小尺寸 24 px</span>
+      <span class="spacer"></span>
+      <span id="stLoad">按需加载字体</span>
+    </div>
+
+    <div class="acts">
+      <button class="btn" id="dlPng">导出 PNG</button>
+      <button class="btn ghost" id="cpCss">复制用字代码</button>
+      <button class="btn ghost" id="dlFont">下载字体 TTF</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="reset">恢复默认</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 字体表（按需加载，不内嵌） ================= */
+const FONTS = {
+  beigu:   {fam:'1957 Beigu',   zh:'碑骨 Beigu · Display', en:'Beigu-Display',
+            ttf:'Beigu-Display.ttf',   woff2:'woff2/Beigu-Display.woff2',   min:24},
+  fangcun: {fam:'1957 Fangcun', zh:'方寸 Fangcun · Bold',   en:'Fangcun-Bold',
+            ttf:'Fangcun-Bold.ttf',    woff2:'woff2/Fangcun-Bold.woff2',    min:14},
+  yunjian: {fam:'1957 Yunjian', zh:'云笺 Yunjian · Light',  en:'Yunjian-Light',
+            ttf:'Yunjian-Light.ttf',   woff2:'woff2/Yunjian-Light.woff2',   min:18},
+  xiefeng: {fam:'1957 Xiefeng', zh:'斜锋 Xiefeng · Italic', en:'Xiefeng-Italic',
+            ttf:'Xiefeng-Italic.ttf',  woff2:'woff2/Xiefeng-Italic.woff2',  min:22},
+  jie:     {fam:'1957 Jie',     zh:'界 Jie · Outline',      en:'Jie-Outline',
+            ttf:'Jie-Outline.ttf',     woff2:'woff2/Jie-Outline.woff2',     min:36}
+};
+const loaded = {};
+/* 静态资源同样需要分享码，统一拼上 */
+const QS = location.search;
+const asset = u => u + (QS ? (u.includes('?') ? '&' : '?') + QS.slice(1) : '');
+
+const S = {
+  font:'beigu', size:96, track:0.08, lead:1.3, vertical:false,
+  bg:'#f7f4ec', fg:'#14151a', sign:true
+};
+const D = {...S};
+
+const $ = id => document.getElementById(id);
+const preview = $('preview'), wrapBg = $('wrapBg');
+
+/* ================= 字体加载 ================= */
+function loadFont(key){
+  if (loaded[key]) return loaded[key];
+  const meta = FONTS[key];
+  $('stLoad').textContent = '正在加载 ' + meta.zh.split(' ')[0] + '…';
+  const ff = new FontFace(meta.fam, `url(${asset(meta.woff2)})`, {display:'block'});
+  loaded[key] = ff.load().then(f => {
+    document.fonts.add(f);
+    $('stLoad').textContent = '已就绪（' + meta.en + '）';
+    return f;
+  }).catch(err => {
+    $('stLoad').textContent = '字体加载失败：请从总览页链接进入后重试';
+    loaded[key] = null;
+    throw err;
+  });
+  return loaded[key];
+}
+
+/* ================= 渲染 ================= */
+function paint(){
+  const m = FONTS[S.font];
+  preview.style.fontFamily = `"${m.fam}", "Microsoft YaHei", sans-serif`;
+  preview.style.fontSize = S.size + 'px';
+  preview.style.letterSpacing = S.track + 'em';
+  preview.style.lineHeight = S.lead;
+  preview.style.color = S.fg;
+  wrapBg.style.background = S.bg;
+
+  if (S.vertical){
+    preview.style.writingMode = 'vertical-rl';
+    preview.style.textOrientation = 'upright';
+    preview.style.height = 'calc(100vh - 300px)';
+    preview.style.minHeight = '320px';
+    preview.style.maxWidth = 'none';
+    preview.style.width = 'auto';
+    preview.style.textAlign = 'start';
+  } else {
+    preview.style.writingMode = 'horizontal-tb';
+    preview.style.height = '';
+    preview.style.minHeight = '1.4em';
+    preview.style.maxWidth = '980px';
+    preview.style.width = '100%';
+    preview.style.textAlign = 'center';
+  }
+
+  // 状态
+  const txt = preview.innerText.replace(/\n/g,'');
+  $('stFont').textContent = m.zh;
+  $('stCount').textContent = txt.length;
+  $('stMm').textContent = (S.size * 0.2646).toFixed(1);
+  const safe = $('stSafe');
+  if (S.size < m.min){
+    safe.className = 'warn';
+    safe.textContent = `低于 ${m.zh.split(' ')[0]} 最小尺寸 ${m.min} px，笔画会糊`;
+  } else {
+    safe.className = '';
+    safe.textContent = `高于最小尺寸 ${m.min} px`;
+  }
+
+  // 对比度提醒
+  const lum = c => {
+    const v = c.replace('#','').match(/../g).map(h => {
+      const x = parseInt(h,16)/255;
+      return x <= .03928 ? x/12.92 : Math.pow((x+.055)/1.055, 2.4);
+    });
+    return .2126*v[0] + .7152*v[1] + .0722*v[2];
+  };
+  const d = Math.abs(lum(S.bg) - lum(S.fg));
+  if (d < .18){
+    const safe2 = $('stSafe');
+    safe2.className = 'warn';
+    safe2.textContent += '；字色与底太接近，实拍会糊在一起';
+  }
+
+  // 竖排说明
+  $('orientHint').innerHTML = S.vertical
+    ? '竖排为<b>逐字堆叠</b>渲染（字库无竖排度量）'
+    : '';
+}
+
+/* ================= 事件：字体 ================= */
+$('fonts').addEventListener('click', async e => {
+  const b = e.target.closest('[data-font]');
+  if (!b) return;
+  document.querySelectorAll('#fonts .chip').forEach(x => x.classList.toggle('on', x === b));
+  S.font = b.dataset.font;
+  try { await loadFont(S.font); } catch(e){ toast('字体加载失败'); }
+  paint();
+});
+
+/* ================= 事件：滑块 ================= */
+$('size').addEventListener('input', e => {
+  S.size = +e.target.value;
+  $('sizeV').textContent = S.size + ' px';
+  paint();
+});
+$('track').addEventListener('input', e => {
+  S.track = +e.target.value / 100;
+  $('trackV').textContent = (S.track >= 0 ? '.' : '-.') + String(Math.abs(S.track).toFixed(2)).slice(2) + ' em';
+  paint();
+});
+$('lead').addEventListener('input', e => {
+  S.lead = +e.target.value / 100;
+  $('leadV').textContent = S.lead.toFixed(2) + '×';
+  paint();
+});
+
+/* ================= 事件：横竖排 ================= */
+$('orient').addEventListener('click', e => {
+  const b = e.target.closest('[data-orient]');
+  if (!b) return;
+  document.querySelectorAll('#orient button').forEach(x => x.classList.toggle('on', x === b));
+  S.vertical = b.dataset.orient === 'v';
+  paint();
+});
+
+/* ================= 事件：底色 / 字色 ================= */
+function picker(el, key){
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    S[key] = b.dataset[key];
+    paint();
+  });
+}
+picker($('bgs'), 'bg');
+picker($('fgs'), 'fg');
+
+/* ================= 事件：署名条 ================= */
+document.querySelectorAll('[data-sign]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('[data-sign]').forEach(x => x.classList.toggle('on', x === b));
+    S.sign = b.dataset.sign === '1';
+  });
+});
+
+/* ================= 场景预设 ================= */
+const PRESETS = {
+  sign:  {font:'beigu',   size:96,  track:.08, lead:1.3, vertical:false, bg:'#14151a', fg:'#f7f4ec'},
+  pack:  {font:'fangcun', size:44,  track:.02, lead:1.4, vertical:false, bg:'#e7ddc8', fg:'#1d1810'},
+  film:  {font:'beigu',   size:120, track:.12, lead:1.2, vertical:false, bg:'#101216', fg:'#f2efe7'},
+  game:  {font:'xiefeng', size:88,  track:.04, lead:1.2, vertical:false, bg:'#101216', fg:'#f2efe7'},
+  book:  {font:'yunjian', size:34,  track:.02, lead:2.0, vertical:true,  bg:'#f7f4ec', fg:'#14151a'},
+  biz:   {font:'fangcun', size:56,  track:.03, lead:1.4, vertical:false, bg:'#f7f4ec', fg:'#14151a'}
+};
+$('presets').addEventListener('click', async e => {
+  const b = e.target.closest('[data-preset]');
+  if (!b) return;
+  Object.assign(S, PRESETS[b.dataset.preset]);
+  syncUI();
+  try { await loadFont(S.font); } catch(e){}
+  paint();
+});
+
+/* 把状态写回控件 */
+function syncUI(){
+  document.querySelectorAll('#fonts .chip').forEach(x =>
+    x.classList.toggle('on', x.dataset.font === S.font));
+  $('size').value = S.size; $('sizeV').textContent = S.size + ' px';
+  $('track').value = Math.round(S.track * 100);
+  $('trackV').textContent = (S.track >= 0 ? '.' : '-.') +
+    String(Math.abs(S.track).toFixed(2)).slice(2) + ' em';
+  $('lead').value = Math.round(S.lead * 100);
+  $('leadV').textContent = S.lead.toFixed(2) + '×';
+  document.querySelectorAll('#orient button').forEach(x =>
+    x.classList.toggle('on', (x.dataset.orient === 'v') === S.vertical));
+  document.querySelectorAll('#bgs button').forEach(x =>
+    x.classList.toggle('on', x.dataset.bg === S.bg));
+  document.querySelectorAll('#fgs button').forEach(x =>
+    x.classList.toggle('on', x.dataset.fg === S.fg));
+}
+
+/* ================= 导出 PNG ================= */
+async function exportPng(){
+  const btn = $('dlPng');
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = '生成中…';
+  try {
+    await loadFont(S.font);
+    await document.fonts.load(`${S.size}px "${FONTS[S.font].fam}"`);
+
+    const dpr = 2;
+    const pad = Math.round(S.size * 0.7) + 40;
+    const lines = preview.innerText.split('\n').filter(l => l.length || true);
+    const fam = FONTS[S.font].fam;
+    const ctxM = document.createElement('canvas').getContext('2d');
+    ctxM.font = `${S.size}px "${fam}"`;
+    const trk = S.track * S.size;
+
+    // 量算
+    let boxW = 0, boxH = 0;
+    if (!S.vertical){
+      const widths = lines.map(l => {
+        let w = 0;
+        for (const ch of l) w += ctxM.measureText(ch).width + trk;
+        return Math.max(0, w - trk);
+      });
+      boxW = Math.max(1, ...widths);
+      boxH = lines.length * S.size * S.lead;
+    } else {
+      const heights = lines.map(l => l.length * (S.size + trk) - trk);
+      boxH = Math.max(1, ...heights);
+      boxW = lines.length * S.size * S.lead;
+    }
+
+    const signH = S.sign ? Math.round(S.size * 0.9 + 46) : 0;
+    const W = Math.ceil(boxW + pad * 2);
+    const H = Math.ceil(boxH + pad * 2 + signH);
+
+    const cv = document.createElement('canvas');
+    cv.width = W * dpr; cv.height = H * dpr;
+    const c = cv.getContext('2d');
+    c.scale(dpr, dpr);
+
+    // 底
+    c.fillStyle = S.bg;
+    c.fillRect(0, 0, W, H);
+
+    c.fillStyle = S.fg;
+    c.textBaseline = 'alphabetic';
+    c.font = `${S.size}px "${fam}"`;
+
+    if (!S.vertical){
+      lines.forEach((line, i) => {
+        let w = 0;
+        for (const ch of line) w += c.measureText(ch).width + trk;
+        w = Math.max(0, w - trk);
+        let x = (W - w) / 2;
+        const y = pad + i * S.size * S.lead + S.size * 0.82;
+        for (const ch of line){
+          c.fillText(ch, x, y);
+          x += c.measureText(ch).width + trk;
+        }
+      });
+    } else {
+      // 逐列，从右到左
+      lines.forEach((line, li) => {
+        const colX = W - pad - li * S.size * S.lead - S.size / 2;
+        let y = pad;
+        for (const ch of line){
+          c.fillText(ch, colX - c.measureText(ch).width / 2, y + S.size * 0.82);
+          y += S.size + trk;
+        }
+      });
+    }
+
+    // 署名条
+    if (S.sign){
+      const y = H - 34;
+      c.strokeStyle = 'rgba(168,134,42,.55)';
+      c.lineWidth = 1;
+      c.beginPath(); c.moveTo(pad, y - 22); c.lineTo(W - pad, y - 22); c.stroke();
+      c.fillStyle = S.fg;
+      c.globalAlpha = .62;
+      c.font = '12px "Segoe UI","PingFang SC",sans-serif';
+      c.textAlign = 'left';
+      c.fillText('1957 设计中心 · 字里山河字库', pad, y);
+      c.textAlign = 'right';
+      c.fillText(FONTS[S.font].en + ' · ' + S.size + ' px', W - pad, y);
+      c.globalAlpha = 1;
+      c.textAlign = 'left';
+    }
+
+    const a = document.createElement('a');
+    a.download = `1957-${FONTS[S.font].en}-${S.size}px.png`;
+    a.href = cv.toDataURL('image/png');
+    a.click();
+    toast('PNG 已生成（' + W + '×' + H + ' · 2×）');
+  } catch(err){
+    console.error(err);
+    toast('导出失败：' + (err.message || '未知错误'));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+$('dlPng').addEventListener('click', exportPng);
+
+/* ================= 复制用字代码 ================= */
+$('cpCss').addEventListener('click', async () => {
+  const m = FONTS[S.font];
+  const base = location.origin + location.pathname.replace(/[^/]+$/, '');
+  const css =
+`/* 1957 字里山河字库 · ${m.zh} —— SIL OFL 1.1，已改名，可商用 */
+@font-face {
+  font-family: "${m.fam}";
+  src: url("${base}${asset(m.woff2)}") format("woff2"),
+       url("${base}${asset(m.ttf)}") format("truetype");
+  /* 提示：跨站引用字体请先下载 TTF 自托管；线上地址仅供预览 */
+  font-display: swap;
+}
+.t1957-${m.en.toLowerCase()} {
+  font-family: "${m.fam}", "Microsoft YaHei", sans-serif;
+  font-size: ${S.size}px;
+  letter-spacing: ${S.track}em;
+  line-height: ${S.lead};
+  ${S.vertical ? 'writing-mode: vertical-rl;\n  text-orientation: upright;\n  ' : ''}color: ${S.fg};
+  background: ${S.bg};
+}`;
+  try {
+    await navigator.clipboard.writeText(css);
+    toast('已复制 @font-face 与样式');
+  } catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = css; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+    toast('已复制用字代码');
+  }
+});
+
+/* ================= 下载 TTF ================= */
+$('dlFont').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = asset(FONTS[S.font].ttf);
+  a.download = FONTS[S.font].ttf;
+  a.click();
+  toast('开始下载 ' + FONTS[S.font].ttf);
+});
+
+/* ================= 重置 ================= */
+$('reset').addEventListener('click', async () => {
+  Object.assign(S, D);
+  preview.innerText = '字里山河';
+  syncUI();
+  try { await loadFont(S.font); } catch(e){}
+  paint();
+});
+
+/* ================= 输入 ================= */
+preview.addEventListener('input', paint);
+preview.addEventListener('paste', e => {
+  e.preventDefault();
+  const t = (e.clipboardData || window.clipboardData).getData('text/plain');
+  document.execCommand('insertText', false, t);
+});
+
+/* ================= toast ================= */
+let toastTimer;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 2200);
+}
+
+/* ================= 启动 ================= */
+loadFont('beigu').catch(()=>{});
+paint();
+</script>
+<script>/* 保留分享码：静态子页需带 ?sharecode= 才能打开 */
+(function(){var q=location.search;if(!q)return;
+document.querySelectorAll('a[href]').forEach(function(a){
+  var h=a.getAttribute('href');
+  if(/^(https?:|#|mailto:)/.test(h)||h.indexOf('.html')<0)return;
+  if(h.indexOf('?')<0)a.setAttribute('href',h+q);
+});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>1957 汉字美学研究 · 从「最美汉字」到参数化字族</title>
+<style>
+/*FONTCSS*/
+:root{--ink:#15161a;--paper:#fbfaf7;--red:#bf3b2b;--gold:#a8862a;--line:#e4e0d7}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#e9e6de;color:var(--ink);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.page{max-width:1080px;margin:0 auto;background:var(--paper);padding:76px 72px 70px;
+  box-shadow:0 2px 40px rgba(0,0,0,.08)}
+.eyebrow{font-size:10.5px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+h1{font-family:{beigu};font-size:44px;letter-spacing:.04em;line-height:1.25;margin:18px 0 14px}
+.lead{font-size:14px;line-height:2.05;color:#45464d;max-width:720px}
+.meta{display:flex;gap:34px;flex-wrap:wrap;margin:30px 0 0;padding-top:20px;
+  border-top:1px solid var(--line);font-size:11.5px;letter-spacing:.1em;color:#7c7d85}
+h2{font-family:{beigu};font-size:22px;letter-spacing:.06em;margin:56px 0 6px;
+  padding-bottom:12px;border-bottom:2px solid var(--ink)}
+h2 span{font-family:"Segoe UI",sans-serif;font-size:11px;letter-spacing:.3em;color:#9a9ba2;
+  font-weight:400;margin-left:12px}
+h3{font-size:14.5px;letter-spacing:.05em;margin:26px 0 10px;font-weight:600}
+p{font-size:13.2px;line-height:2.05;color:#3c3d44}
+.small{font-size:11.5px;line-height:1.9;color:#7b7c84}
+
+/* 四维 */
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  margin-top:22px;border:1px solid var(--line)}
+.dims div{background:var(--paper);padding:20px 18px}
+.dims b{display:block;font-size:13px;letter-spacing:.14em;margin-bottom:8px}
+.dims em{font-style:normal;font-family:{yunjian};font-size:30px;color:var(--red);
+  display:block;margin-bottom:8px;letter-spacing:.02em}
+.dims p{font-size:11.5px;line-height:1.95;color:#6a6b73}
+
+/* 规则卡 */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:20px;
+  border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 22px 18px 0;
+  border-bottom:1px solid var(--line)}
+.rule:nth-child(odd){padding-right:30px;border-right:1px solid var(--line)}
+.rule:nth-child(even){padding-left:26px}
+.rule i{font-style:normal;font-family:{beigu};font-size:15px;color:var(--gold);letter-spacing:.02em}
+.rule b{font-size:13.5px;letter-spacing:.06em;display:block;margin-bottom:6px}
+.rule p{font-size:11.8px;line-height:1.95;color:#63646c}
+.rule code{font-size:11px;background:#f1eee6;color:#8a5a12;padding:1px 6px;
+  border-radius:2px;letter-spacing:0;white-space:nowrap}
+
+/* 参数表 */
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:11.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:10.5px;letter-spacing:.16em;color:#8b8c94;
+  border-bottom:1px solid #cfcabe;background:#f6f3ec}
+td code{font-size:11px;background:#f1eee6;color:#8a5a12;padding:1px 5px;border-radius:2px}
+
+/* 样字 */
+.specimens{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+.sp{border:1px solid var(--line);padding:14px 12px 12px;background:#fff}
+.sp .ch{font-size:64px;line-height:1.15;text-align:center;letter-spacing:0}
+.sp .f{font-size:9.5px;letter-spacing:.2em;color:#9b9ca4;text-align:center;margin-top:8px}
+.sp .t{font-size:10.5px;line-height:1.8;color:#6f7078;margin-top:8px;border-top:1px dashed var(--line);
+  padding-top:8px}
+
+/* 场景矩阵 */
+.matrix td:first-child{font-family:{fangcun};letter-spacing:.06em;width:150px}
+.matrix td{text-align:center;font-size:11px}
+.matrix td.l{text-align:left}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.dot.o{background:#b9b4a6}
+.dot.n{background:#e2ded3}
+
+/* 大字对照 */
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:20px}
+.compare div{background:#fff;padding:16px}
+.compare .big{font-size:74px;height:120px;display:flex;align-items:center;justify-content:center}
+.compare .lb{font-size:10px;letter-spacing:.22em;color:#9a9ba2;text-align:center;margin-top:6px}
+
+.note{background:#f4f1e8;border-left:3px solid var(--gold);padding:16px 20px;margin-top:22px}
+.note p{font-size:12.2px;line-height:1.95;color:#4d4a40}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:10.5px;letter-spacing:.12em;color:#9c9da4;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.page{padding:36px 22px}.dims,.rules,.specimens,.compare{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.dims,.rules,.specimens,.compare{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="eyebrow">1957 Design Center　·　Type Research　·　2026</div>
+<h1>汉字之美，可以被「参数化」吗？</h1>
+<p class="lead">一套品牌字体不该从「我喜欢这个字形」开始，而应从「汉字凭什么好看」开始。这份研究把书法与字体设计里被反复讲述的结体、笔画、视错觉与书体基因，翻译成可执行的参数——然后用五个字重、五种气质，落在同一套骨架与同一套度量上，成为 1957 设计中心的招牌字。</p>
+<div class="meta">
+  <span>研究范围　结体 / 笔画 / 视错觉 / 书体</span>
+  <span>产出　4 体 5 款 · 3755 汉字 · 131 符号</span>
+  <span>基准　1000 UPM · 字身框 1000</span>
+</div>
+
+<h2>一、汉字之美，是「方块里的黑白分配」<span>FOUR DIMENSIONS</span></h2>
+<p>西文靠 26 个字母的组合取胜，汉字靠上千个方块单位各自成立。同一个字身框里，一笔的"一"和三十笔的"鬱"必须看起来一样大、一样重、一样稳。所以汉字的"美"首先是空间分配问题，其次才是笔形问题。</p>
+<div class="dims">
+  <div><em>结</em><b>结体</b><p>中宫决定松紧与性格：欧体中宫紧、四肢舒展；颜体中宫松、外廓撑满。中宫不是留白，是重心周围的笔画布局。</p></div>
+  <div><em>笔</em><b>笔画</b><p>横、斜、竖、曲线的视觉粗细依次递减。等粗的"工"看着竖偏细，所以要横细竖粗——这是修正，不是风格。</p></div>
+  <div><em>错</em><b>视错觉</b><p>交点必黑、密处必糊、满格必重。交叉减细、外粗内细、疏粗密细，都是为了让整行灰度均匀。</p></div>
+  <div><em>体</em><b>书体基因</b><p>宋体的衬线是刀刻的痕迹，黑体的等线是工业的语法，圆体是亲和，隶书是时间的包浆。选骨架就是选气质。</p></div>
+</div>
+
+<h2>二、十条规则，十条参数<span>RULES → PARAMETERS</span></h2>
+<p>以下十条是行业内被反复验证的经验，也是本项目的设计依据。右侧代码是它在引擎里的落点——每条规则都对应一个可调的数，而不是「感觉一下」。</p>
+<div class="rules">
+  <div class="rule"><i>01</i><div><b>横细竖粗</b><p>竖画略粗于横画，抵消「横看更粗」的错觉。本引擎用"压 x 轴 → 各向同性膨胀 → 放回"实现方向性加粗。</p><p class="small"><code>k</code> 竖向增益　<code>m</code> 横向抑制　<code>grow</code> 膨胀半径</p></div></div>
+  <div class="rule"><i>02</i><div><b>中宫与字面率</b><p>中宫紧则字面小、笔意内敛；中宫松则字面大、笔意外放。同一套字必须统一，否则排在一起忽大忽小。</p><p class="small"><code>face</code> 字面率　<code>width</code> 宽窄　<code>cy</code> 缩放基点</p></div></div>
+  <div class="rule"><i>03</i><div><b>重心略高于几何中心</b><p>汉字视觉重心在字身框的 46%–48% 处才"站得住"。整套字统一上提，招牌仰视时才不塌。</p><p class="small"><code>dy</code> 整体位移</p></div></div>
+  <div class="rule"><i>04</i><div><b>第二中心线</b><p>左右/上下结构的字，偏旁位置由第二中心线决定。引擎不改结构，但用统一的字身框保证不破坏既有骨架。</p><p class="small"><code>adv=1000</code> 等宽密排</p></div></div>
+  <div class="rule"><i>05</i><div><b>主粗副细 / 疏粗密细</b><p>笔画多的字要略细、笔画少的略粗，整行灰度才平。机器字库靠字重轴解决，本引擎靠统一调制 + 目检。</p><p class="small"><code>grow</code> 统一增量　目检灰度</p></div></div>
+  <div class="rule"><i>06</i><div><b>交叉减细</b><p>横竖相交通常会「打死结」。高频字（福、春、書）必须逐字看，必要时单独减细——这是引擎做不到、必须人做的一步。</p><p class="small">人工审校清单</p></div></div>
+  <div class="rule"><i>07</i><div><b>截锋</b><p>撇捺尖端在实际制作（雕刻、焊接、亚克力）时会崩，所以招牌字常把尖角截钝。开运算只磨凸角，不变圆体。</p><p class="small"><code>cut</code> 截锋半径</p></div></div>
+  <div class="rule"><i>08</i><div><b>圆角与亲和度</b><p>形态学闭运算：凹角变圆、凸角保留。半径大则亲和高（包装、母婴），半径小则克制（商业、品牌）。</p><p class="small"><code>soften</code> 圆角半径</p></div></div>
+  <div class="rule"><i>09</i><div><b>倾势</b><p>右倾 6–9° 是「速度」的语法，运动、电竞、促销都用它。倾斜必须绕视觉中心，否则字会往前栽。</p><p class="small"><code>slant</code> 角度　<code>y_ref</code> 支点</p></div></div>
+  <div class="rule"><i>10</i><div><b>反白与描边</b><p>影视、游戏标题常用空心字压画面。描边要等粗、方角，才在动态背景上立得住。</p><p class="small"><code>hollow</code> 描边厚度</p></div></div>
+</div>
+
+<h2>三、十个「最美汉字」，三种气质<span>SPECIMENS</span></h2>
+<p>选字的标准不是「好看」，而是覆盖汉字的极端结构：独体/合体、疏/密、包围/穿插、对称/欹侧。这十个字能暴露一套字 80% 的问题。</p>
+<div class="specimens">
+  <div class="sp"><div class="ch" style="font-family:{beigu}">永</div><div class="f">碑骨</div><div class="t">永字八法，八种笔形全在。撇捺的斜度决定整套字的「势」。</div></div>
+  <div class="sp"><div class="ch" style="font-family:{beigu}">龙</div><div class="f">碑骨</div><div class="t">独体长字，竖钩与撇的呼应最考验横细竖粗的比例。</div></div>
+  <div class="sp"><div class="ch" style="font-family:{beigu}">福</div><div class="f">碑骨</div><div class="t">密字。内部小笔画最容易糊死，必须外粗内细。</div></div>
+  <div class="sp"><div class="ch" style="font-family:{yunjian}">書</div><div class="f">云笺</div><div class="t">多层横画堆叠，宋骨的横细竖粗在这里最显修养。</div></div>
+  <div class="sp"><div class="ch" style="font-family:{fangcun}">山</div><div class="f">方寸</div><div class="t">三竖等距，最暴露中宫与重心；也最见「稳」。</div></div>
+  <div class="sp"><div class="ch" style="font-family:{yunjian}">水</div><div class="f">云笺</div><div class="t">中竖与两侧撇捺对称，收放比例决定「活」还是「僵」。</div></div>
+  <div class="sp"><div class="ch" style="font-family:{beigu}">和</div><div class="f">碑骨</div><div class="t">左右结构，第二中心线的经典案例：禾窄、口低。</div></div>
+  <div class="sp"><div class="ch" style="font-family:{fangcun}">中</div><div class="f">方寸</div><div class="t">竖笔贯通，是全字族最常被放大到一米以上的字。</div></div>
+  <div class="sp"><div class="ch" style="font-family:{xiefeng}">美</div><div class="f">斜锋</div><div class="t">上下结构，上紧下松；倾斜后仍要"站住"。</div></div>
+  <div class="sp"><div class="ch" style="font-family:{jie};color:#fff;background:#15161a">界</div><div class="f" style="color:#8a8b93">界</div><div class="t" style="color:#b9bac2;border-color:#2b2d33">描边字的极限测试：方框结构，内外轮廓必须等粗。</div></div>
+</div>
+
+<h2>四、同一骨架的三种取值<span>SAME SKELETON, THREE VOICES</span></h2>
+<p>「永」字最能说明问题：同一份骨架，只改参数，就能从「碑」的雄强走到「笺」的文气，再走到「界」的锐利。这不是三套字，是一个系统的三个取值。</p>
+<div class="compare">
+  <div><div class="big" style="font-family:{beigu}">永</div><div class="lb">碑骨　竖粗 2.6× / 窄 0.86 / 截锋</div></div>
+  <div><div class="big" style="font-family:{yunjian}">永</div><div class="lb">云笺　宋骨 300 / 宽 1.04 / 留白</div></div>
+  <div><div class="big" style="font-family:{jie};color:#fff;background:#15161a">永</div><div class="lb" style="color:#8a8b93">界　描边 18 / 方角 / 反白</div></div>
+</div>
+
+<h2>五、五款字，六个场景<span>MATRIX</span></h2>
+<p>选字先问三件事：看多远、印在什么材料上、要不要动。招牌要「三米看清笔画、十米看清轮廓」；包装要吃得下烫金与压凹；影视与游戏要能反白、能描边、能压画面。</p>
+<table class="matrix">
+  <tr><th>场景</th><th>碑骨</th><th>方寸</th><th>云笺</th><th>斜锋</th><th>界</th><th class="l">要点</th></tr>
+  <tr><td>招牌 / 门头</td><td><i class="dot"></i></td><td><i class="dot o"></i></td><td><i class="dot n"></i></td><td><i class="dot n"></i></td><td><i class="dot n"></i></td><td class="l">远视识别优先；主字 ≥ 招牌高度 35%</td></tr>
+  <tr><td>包装 / 印刷</td><td><i class="dot o"></i></td><td><i class="dot"></i></td><td><i class="dot o"></i></td><td><i class="dot n"></i></td><td><i class="dot n"></i></td><td class="l">小字要清晰；笔画别细到烫金糊版</td></tr>
+  <tr><td>品牌 / 商业</td><td><i class="dot o"></i></td><td><i class="dot"></i></td><td><i class="dot o"></i></td><td><i class="dot n"></i></td><td><i class="dot o"></i></td><td class="l">一套门头最多两种字体</td></tr>
+  <tr><td>设计 / 画册</td><td><i class="dot n"></i></td><td><i class="dot o"></i></td><td><i class="dot"></i></td><td><i class="dot n"></i></td><td><i class="dot o"></i></td><td class="l">正文用细，标题才敢用重</td></tr>
+  <tr><td>影视 / 片名</td><td><i class="dot"></i></td><td><i class="dot n"></i></td><td><i class="dot o"></i></td><td><i class="dot o"></i></td><td><i class="dot"></i></td><td class="l">实心主标 + 描边副标，最稳</td></tr>
+  <tr><td>游戏 / 电竞</td><td><i class="dot o"></i></td><td><i class="dot n"></i></td><td><i class="dot n"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td class="l">倾斜、发光、描边，均可在引擎里生成</td></tr>
+</table>
+<p class="small" style="margin-top:10px">● 首选　○ 可用　· 不建议</p>
+
+<h2>六、技术路线与合规边界<span>HOW IT IS MADE</span></h2>
+<h3>为什么不做"逐字原创"</h3>
+<p>一套可用的中文字库至少要 3500 字，逐字原创是 6–12 个月的工作量，且需要多人协同。行业的通行做法是：先用合规的开源骨架（OFL 许可的思源/Noto 系列）建立统一字面框与度量，再在其上做系统性的造型改造，形成有辨识度的显示字体。本项目沿用这条路线。</p>
+<h3>引擎做了什么</h3>
+<table>
+  <tr><th style="width:130px">步骤</th><th>处理</th><th style="width:220px">对应参数</th></tr>
+  <tr><td>1 取骨架</td><td>从可变字体取指定字重静态实例（SIL OFL 1.1）</td><td><code>src_weight</code></td></tr>
+  <tr><td>2 定字面</td><td>统一字面率、宽窄、重心，保证五款可混排</td><td><code>face</code> <code>width</code> <code>dy</code></td></tr>
+  <tr><td>3 调粗细</td><td>各向异性膨胀：竖 +2kr、横 +2r/m，做出真正的横细竖粗</td><td><code>k</code> <code>m</code> <code>grow</code></td></tr>
+  <tr><td>4 做表面</td><td>开运算截锋 / 闭运算圆角 / 布尔的镂空描边</td><td><code>cut</code> <code>soften</code> <code>hollow</code></td></tr>
+  <tr><td>5 归位</td><td>统一 1000 步进、基线一致、西文同源调制</td><td><code>adv=1000</code></td></tr>
+</table>
+<div class="note">
+  <p><b>许可证说明。</b>五款字体均衍生自 Noto Sans SC / Noto Serif SC（SIL Open Font License 1.1）。按 OFL 要求，衍生字体已更名（不得使用 Noto / Source Han 保留字名），并在 name 表中保留原版权与许可声明；衍生字体同样以 OFL 1.1 发布，可用于商业项目。<b>本项目不含任何商业字库（微软雅黑、方正、汉仪等）的字形数据。</b></p>
+</div>
+
+<h2>七、使用规范<span>USAGE</span></h2>
+<table>
+  <tr><th style="width:150px">项目</th><th>规定</th></tr>
+  <tr><td>最小尺寸</td><td>碑骨 ≥ 24px（印刷 8pt）；方寸 ≥ 14px（6pt）；云笺 ≥ 12px（5pt）；斜锋 ≥ 20px；界 ≥ 40px（描边字小字不可读，只做标题）</td></tr>
+  <tr><td>字距</td><td>大标题 0.06–0.10em；正文 0；竖排 0.04–0.08em。中文不做负字距</td></tr>
+  <tr><td>行距</td><td>标题 1.1–1.2；正文 1.8–2.1（中文方块字需要更大行距）</td></tr>
+  <tr><td>反白</td><td>碑骨、界可在深底反白；云笺细笔画反白需 ≥ 32px 并避免纯正白</td></tr>
+  <tr><td>禁用</td><td>拉伸变形、加描边再加投影、小于最小尺寸使用、把界用于正文</td></tr>
+  <tr><td>混排</td><td>中文与数字/西文同源调制，可直接混排；与其他字库混排时，字号需按 x-height 而非字号对齐</td></tr>
+</table>
+
+<footer>
+  <span>1957 设计中心 · AI 设计工作室</span>
+  <span>FONT SYSTEM v1.0　2026.12</span>
+</footer>
+</div>
+</body>
+</html>

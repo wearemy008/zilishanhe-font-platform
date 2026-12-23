@@ -1,0 +1,18 @@
+{
+  "font": "1957 Panshi Heavy",
+  "file": "panshi-Heavy.ttf",
+  "chars": 103,
+  "points": 5634,
+  "kerning_pairs": 82,
+  "size_kb": 19.1,
+  "spec": {
+    "cap": 700,
+    "xh": 500,
+    "desc": -212,
+    "sv": 150,
+    "sh": 136,
+    "rc": 14,
+    "corner": 0.2,
+    "wscale": 0.99
+  }
+}

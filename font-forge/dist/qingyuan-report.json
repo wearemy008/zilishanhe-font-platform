@@ -1,0 +1,18 @@
+{
+  "font": "1957 Qingyuan Light",
+  "file": "qingyuan-Light.ttf",
+  "chars": 103,
+  "points": 6509,
+  "kerning_pairs": 82,
+  "size_kb": 20.2,
+  "spec": {
+    "cap": 700,
+    "xh": 505,
+    "desc": -215,
+    "sv": 40,
+    "sh": 38,
+    "rc": 20,
+    "corner": 0.92,
+    "wscale": 1.0
+  }
+}

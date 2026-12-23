@@ -1,0 +1,9 @@
+out/
+engine/out/
+font-forge/out/
+font-forge/engine/out/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

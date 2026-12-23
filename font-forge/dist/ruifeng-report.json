@@ -1,0 +1,18 @@
+{
+  "font": "1957 Ruifeng Bold",
+  "file": "ruifeng-Bold.ttf",
+  "chars": 103,
+  "points": 4205,
+  "kerning_pairs": 82,
+  "size_kb": 15.4,
+  "spec": {
+    "cap": 680,
+    "xh": 486,
+    "desc": -206,
+    "sv": 120,
+    "sh": 104,
+    "rc": 6,
+    "corner": 0.0,
+    "wscale": 1.07
+  }
+}

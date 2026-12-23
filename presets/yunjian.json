@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "family": "1957 Yunjian",
+    "style": "Light",
+    "zh": "1957 云笺",
+    "use": "设计 / 画册 / 文化"
+  },
+  "src_kind": "serif",
+  "src_weight": 300,
+  "cjk": {
+    "face": 0.95,
+    "width": 1.04,
+    "cy": 470,
+    "dy": 2,
+    "soften": 4
+  },
+  "lat": {
+    "grow": 2,
+    "width": 1.0,
+    "face": 1.0
+  },
+  "xheight": 505,
+  "capheight": 700
+}

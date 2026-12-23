@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "family": "1957 Fangcun",
+    "style": "Bold",
+    "zh": "1957 方寸",
+    "use": "包装 / 商业 / 品牌"
+  },
+  "src_kind": "sans",
+  "src_weight": 600,
+  "cjk": {
+    "face": 0.99,
+    "width": 0.99,
+    "cy": 465,
+    "dy": 4,
+    "k": 1.0,
+    "m": 1.0,
+    "grow": 5,
+    "soften": 12
+  },
+  "lat": {
+    "face": 1.0,
+    "width": 1.0,
+    "grow": 8
+  },
+  "xheight": 505,
+  "capheight": 700
+}
